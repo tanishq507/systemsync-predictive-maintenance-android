@@ -1,25 +1,53 @@
-# SystemSync — Predictive Maintenance
+# SystemSync - Predictive Maintenance
 
-A fresh Android portfolio reconstruction based on the features named in my résumé. It shows machine readings, persists history offline with Room, flags high-risk conditions, and posts an owner notification. It uses Kotlin, MVVM, LiveData, Data Binding, WorkManager, and Dagger 2.
+An Android app for monitoring machine health from sensor readings. It displays the latest status, keeps a local history, checks readings in the background, and alerts the owner when the demo health score is high.
 
-**Scope:** This is a demo with generated sensor readings and a transparent threshold-based health score. The original source code, Arduino hardware integration, and trained ML model were unavailable. This repo does not claim to reproduce the original implementation or validate a production prediction model.
+## Features
 
-## Open and run
+- **Machine health dashboard**
+  - View temperature, vibration, current, and a health status
+  - Add sample readings to see the dashboard update
+- **Offline history**
+  - Store readings locally with Room
+  - Show recent readings through LiveData and Data Binding
+- **Background health checks**
+  - Run an immediate check or schedule periodic checks with WorkManager
+  - Post a notification when the latest reading has a high risk score
+- **MVVM architecture**
+  - Keep UI, data access, and scoring logic in separate packages
+  - Use Dagger 2 for dependency injection
 
-1. Open this folder in Android Studio with Android SDK 35 and JDK 17.
-2. Sync Gradle and run the `app` configuration on Android 8.0+.
-3. Tap **Add sample reading** to generate one deterministic, rotating sensor sample. The current status and history update from Room.
-4. Tap **Check now** to run a WorkManager health check. Periodic checks are scheduled at Android's minimum 15-minute interval; the OS may defer them.
-5. On Android 13+, allow notifications to see high-risk alerts.
+## Tech Stack
 
-The project does not commit a generated Gradle wrapper JAR. Android Studio can use its bundled Gradle tooling; generate a wrapper after opening if you need command-line builds.
+Kotlin, Android Jetpack, MVVM, LiveData, Room, Data Binding, WorkManager, and Dagger 2.
 
-## Structure
+## Setup Instructions
 
-- `data`: Room database and reading repository.
-- `domain`: deterministic risk scoring logic.
-- `ui`: activity, Data Binding layout, LiveData ViewModel.
-- `worker`: periodic checks and notifications.
-- `di`: Dagger 2 component and provider module.
+1. Clone the repository:
 
-The Arduino boundary is a documented CSV-style reading contract (`timestamp`, `temperatureC`, `vibrationMmS`, `currentA`) for a future transport adapter. The demo generates readings locally so it remains runnable without hardware. It was built with the [ECC](https://github.com/affaan-m/ECC) plan, test, implement, and review workflow.
+   ```bash
+   git clone https://github.com/tanishq507/systemsync-predictive-maintenance-android.git
+   ```
+
+2. Open the project folder in Android Studio with Android SDK 35 and JDK 17.
+3. Sync Gradle and run the `app` configuration on an Android 8.0 or newer device or emulator.
+4. Tap **Add sample reading** to populate the dashboard and history.
+5. Tap **Check now** to run a background health check. On Android 13 or newer, allow notifications to see high-risk alerts.
+
+Periodic WorkManager checks use Android's minimum 15-minute interval, and the OS may defer them. The repository does not include a generated Gradle wrapper JAR; Android Studio can use its bundled tooling.
+
+## Testing
+
+Run `HealthScoreTest` from Android Studio, or run `:app:testDebugUnitTest` with Gradle after syncing the project. The test checks healthy and high-risk readings.
+
+## Code Organization
+
+- `data/`: Room entity, DAO, and database
+- `domain/`: health scoring logic
+- `ui/`: activity and LiveData ViewModel
+- `worker/`: background checks and notifications
+- `di/`: Dagger 2 component and module
+
+## Notes
+
+This is a new version built without the original source code. It uses simulated readings and a threshold-based score. Arduino integration and a trained machine-learning model are not included, so the score should not be treated as a validated prediction.
